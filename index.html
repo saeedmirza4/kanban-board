@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanban Board</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Kanban Board</h1>
+    <button id="open-modal-btn">+ New Task</button>
+  </header>
+
+  <main class="board">
+    <div class="column" id="col-todo" data-column="todo">
+      <div class="column-header">
+        <span class="col-title">To Do</span>
+      </div>
+      <div class="cards" id="cards-todo"></div>
+    </div>
+
+    <div class="column" id="col-inprogress" data-column="inprogress">
+      <div class="column-header">
+        <span class="col-title">In Progress</span>
+      </div>
+      <div class="cards" id="cards-inprogress"></div>
+    </div>
+
+    <div class="column" id="col-done" data-column="done">
+      <div class="column-header">
+        <span class="col-title">Done</span>
+      </div>
+      <div class="cards" id="cards-done"></div>
+    </div>
+  </main>
+
+  <!-- Add Task Modal -->
+  <div class="modal-overlay hidden" id="modal-overlay">
+    <div class="modal">
+      <h2>New Task</h2>
+      <label>Title
+        <input type="text" id="task-title" placeholder="Task title" />
+      </label>
+      <label>Description
+        <textarea id="task-desc" placeholder="Short description" rows="3"></textarea>
+      </label>
+      <label>Priority
+        <select id="task-priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </label>
+      <label>Due Date
+        <input type="date" id="task-due" />
+      </label>
+      <label>Column
+        <select id="task-column">
+          <option value="todo">To Do</option>
+          <option value="inprogress">In Progress</option>
+          <option value="done">Done</option>
+        </select>
+      </label>
+      <div class="modal-actions">
+        <button id="cancel-btn">Cancel</button>
+        <button id="save-btn">Save Task</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
